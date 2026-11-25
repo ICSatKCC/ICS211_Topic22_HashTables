@@ -36,6 +36,22 @@ public class HashTableEntry<V> {
     public void setValue(V value) {
         this.value = value;
     }
+    /**    (non-Javadoc)
+     * This method checks if this hash table entry is equal to another object.
+     * @see java.lang.Object#equals(java.lang.Object)
+     */
+    @Override 
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        HashTableEntry<?> that = (HashTableEntry<?>) obj;
+        return value.equals(that.value);
+    }
+
     /** Returns a string representation of the hash table entry.
      * @return a string representation of the entry
      */

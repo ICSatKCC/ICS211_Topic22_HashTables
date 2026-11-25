@@ -27,41 +27,104 @@ public class HashTableChaining<V> implements HashTable<V> {
     @Override
     public V put(V value) {
         // Implementation of put method
-        return null;
+        HashTableEntry<V> entry = new HashTableEntry<V>(value);
+        int index = entry.getKey() % this.capacity;
+        table[index].add(entry);
+        size++;
+        return value;
     }
 
     @Override
     public V get(V value) {
-        // Implementation of get method
+        HashTableEntry<V> entry = new HashTableEntry<V>(value);
+        int index = entry.getKey() % this.capacity;
+        if (table[index].contains(entry)) {
+            return value;
+        }
         return null;
     }
 
     @Override
     public V remove(V value) {
-        // Implementation of remove method
+        HashTableEntry<V> entry = new HashTableEntry<V>(value);
+        int index = entry.getKey() % this.capacity;
+        if (table[index].contains(entry)) {
+            table[index].remove(entry);
+            size--;
+            return value;
+        }
         return null;
     }
 
     @Override
     public int size() {
-        // Implementation of size method
-        return 0;
+        return size;
     }
 
     @Override
     public boolean isEmpty() {
-        // Implementation of isEmpty method
-        return false;
+        return size == 0;
     }
 
     @Override
     public void clear() {
-        // Implementation of clear method
+        for (int i = 0; i < capacity; i++) {
+            table[i] = new SingleLinkedList<HashTableEntry<V>>();
+        }
+        size = 0;
     }
 
     @Override
     public String toString() {
-        // Implementation of toString method
-        return null;
+        String s = "";
+       for (int i = 0; i < capacity; i++) {
+            if (table[i].isEmpty()) {
+                s += ("Bucket " + i + ": empty\n");
+            } else {
+                s += ("Bucket " + i + ": " + table[i] + "\n");
+            }
+        }
+        return s;
+    }
+
+
+public static void main(String[] args) {
+    HashTableChaining<String> hashTable = new HashTableChaining<>(10);  
+    hashTable.put("Alice");
+    hashTable.put("Bob");
+    hashTable.put("Charlie");
+    hashTable.put("David");
+    hashTable.put("Eve");
+    hashTable.put("Frank");
+    hashTable.put("Grace");
+    hashTable.put("Henry");
+    hashTable.put("Isaac");
+    hashTable.put("James");
+    hashTable.put("Karen");
+    System.out.println(hashTable);
+
+    System.out.println("Value for Alice: " + hashTable.get("Alice"));
+    System.out.println("Value for Bob: " + hashTable.get("Bob"));
+    System.out.println("Value for Cathy: " + hashTable.get("Cathy"));
+
+    hashTable.remove("David");
+    System.out.println("After removing David:");    
+    System.out.println(hashTable);
+
+    hashTable.remove("Karen");
+    System.out.println("After removing Karen:");
+    System.out.println(hashTable);
+
+    System.out.println("Size of hash table: " + hashTable.size());
+    System.out.println("Is hash table empty? " + hashTable.isEmpty());
+    System.out.println("Clearing hash table...");
+    hashTable.clear();  
+    System.out.println("After clearing:");
+    System.out.println(hashTable);  
+    System.out.println("Size of hash table: " + hashTable.size());
+    System.out.println("Is hash table empty? " + hashTable.isEmpty());
 }
+
+
 }
+
