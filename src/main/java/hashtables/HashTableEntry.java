@@ -48,7 +48,7 @@ public class HashTableEntry<V> {
         if (obj == null || getClass() != obj.getClass()) {
             return false;
         }
-        HashTableEntry<?> that = (HashTableEntry<?>) obj;
+        HashTableEntry<V> that = (HashTableEntry<V>) obj;
         return value.equals(that.value);
     }
 
